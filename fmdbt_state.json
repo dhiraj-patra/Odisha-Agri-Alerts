@@ -100,8 +100,8 @@
       },
       "Scheduled Tribe": {
         "target": 686,
-        "achieved": 686,
-        "available": 0
+        "achieved": 685,
+        "available": 1
       }
     },
     "Reaper": {
@@ -177,18 +177,18 @@
     "SPL-POW- WEEDER": {
       "General": {
         "target": 16,
-        "achieved": 16,
-        "available": 0
+        "achieved": 15,
+        "available": 1
       },
       "Scheduled Caste": {
         "target": 16,
-        "achieved": 16,
-        "available": 0
+        "achieved": 14,
+        "available": 2
       },
       "Scheduled Tribe": {
         "target": 66,
-        "achieved": 66,
-        "available": 0
+        "achieved": 61,
+        "available": 5
       }
     },
     "Reaper": {
@@ -216,13 +216,13 @@
       },
       "Scheduled Caste": {
         "target": 47,
-        "achieved": 14,
-        "available": 33
+        "achieved": 12,
+        "available": 35
       },
       "Scheduled Tribe": {
         "target": 116,
-        "achieved": 116,
-        "available": 0
+        "achieved": 113,
+        "available": 3
       }
     },
     "Transplanter": {
@@ -238,8 +238,8 @@
       },
       "Scheduled Tribe": {
         "target": 2,
-        "achieved": 2,
-        "available": 0
+        "achieved": 1,
+        "available": 1
       }
     },
     "Combine": {
