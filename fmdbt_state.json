@@ -228,8 +228,8 @@
     "Transplanter": {
       "General": {
         "target": 4,
-        "achieved": 3,
-        "available": 1
+        "achieved": 4,
+        "available": 0
       },
       "Scheduled Caste": {
         "target": 2,
