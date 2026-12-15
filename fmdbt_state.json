@@ -176,19 +176,19 @@
   "mela": {
     "SPL-POW- WEEDER": {
       "General": {
-        "target": 16,
+        "target": 28,
         "achieved": 16,
-        "available": 0
+        "available": 12
       },
       "Scheduled Caste": {
-        "target": 16,
+        "target": 29,
         "achieved": 16,
-        "available": 0
+        "available": 13
       },
       "Scheduled Tribe": {
-        "target": 66,
+        "target": 69,
         "achieved": 66,
-        "available": 0
+        "available": 3
       }
     },
     "Reaper": {
@@ -210,53 +210,53 @@
     },
     "Power Tiller": {
       "General": {
-        "target": 11,
+        "target": 19,
         "achieved": 11,
-        "available": 0
+        "available": 8
       },
       "Scheduled Caste": {
-        "target": 47,
+        "target": 66,
         "achieved": 13,
-        "available": 34
+        "available": 53
       },
       "Scheduled Tribe": {
-        "target": 116,
+        "target": 124,
         "achieved": 116,
-        "available": 0
+        "available": 8
       }
     },
     "Transplanter": {
       "General": {
-        "target": 4,
+        "target": 11,
         "achieved": 4,
-        "available": 0
+        "available": 7
       },
       "Scheduled Caste": {
-        "target": 2,
+        "target": 7,
         "achieved": 2,
-        "available": 0
+        "available": 5
       },
       "Scheduled Tribe": {
-        "target": 2,
+        "target": 7,
         "achieved": 2,
-        "available": 0
+        "available": 5
       }
     },
     "Combine": {
       "General": {
-        "target": 0,
+        "target": 6,
         "achieved": 0,
-        "available": 0
+        "available": 6
       },
       "Scheduled Caste": {
-        "target": 0,
+        "target": 3,
         "achieved": 0,
-        "available": 0
+        "available": 3
       },
       "Scheduled Tribe": {
-        "target": 0,
+        "target": 5,
         "achieved": 0,
-        "available": 0
+        "available": 5
       }
     }
   }
