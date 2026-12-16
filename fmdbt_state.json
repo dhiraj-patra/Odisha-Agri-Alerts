@@ -177,13 +177,13 @@
     "SPL-POW- WEEDER": {
       "General": {
         "target": 28,
-        "achieved": 20,
-        "available": 8
+        "achieved": 26,
+        "available": 2
       },
       "Scheduled Caste": {
         "target": 29,
-        "achieved": 21,
-        "available": 8
+        "achieved": 22,
+        "available": 7
       },
       "Scheduled Tribe": {
         "target": 69,
