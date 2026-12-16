@@ -255,8 +255,8 @@
       },
       "Scheduled Tribe": {
         "target": 5,
-        "achieved": 0,
-        "available": 5
+        "achieved": 1,
+        "available": 4
       }
     }
   }
