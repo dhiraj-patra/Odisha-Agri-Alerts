@@ -182,8 +182,8 @@
       },
       "Scheduled Caste": {
         "target": 29,
-        "achieved": 27,
-        "available": 2
+        "achieved": 29,
+        "available": 0
       },
       "Scheduled Tribe": {
         "target": 69,
@@ -245,8 +245,8 @@
     "Combine": {
       "General": {
         "target": 6,
-        "achieved": 2,
-        "available": 4
+        "achieved": 3,
+        "available": 3
       },
       "Scheduled Caste": {
         "target": 3,
