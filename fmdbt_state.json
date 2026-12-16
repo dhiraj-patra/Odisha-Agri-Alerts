@@ -182,13 +182,13 @@
       },
       "Scheduled Caste": {
         "target": 29,
-        "achieved": 20,
-        "available": 9
+        "achieved": 21,
+        "available": 8
       },
       "Scheduled Tribe": {
         "target": 69,
-        "achieved": 71,
-        "available": -2
+        "achieved": 73,
+        "available": -4
       }
     },
     "Reaper": {
