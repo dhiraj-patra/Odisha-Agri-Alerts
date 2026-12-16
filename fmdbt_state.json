@@ -177,8 +177,8 @@
     "SPL-POW- WEEDER": {
       "General": {
         "target": 28,
-        "achieved": 16,
-        "available": 12
+        "achieved": 18,
+        "available": 10
       },
       "Scheduled Caste": {
         "target": 29,
@@ -245,8 +245,8 @@
     "Combine": {
       "General": {
         "target": 6,
-        "achieved": 0,
-        "available": 6
+        "achieved": 1,
+        "available": 5
       },
       "Scheduled Caste": {
         "target": 3,
