@@ -211,8 +211,8 @@
     "Power Tiller": {
       "General": {
         "target": 19,
-        "achieved": 11,
-        "available": 8
+        "achieved": 13,
+        "available": 6
       },
       "Scheduled Caste": {
         "target": 66,
@@ -245,8 +245,8 @@
     "Combine": {
       "General": {
         "target": 6,
-        "achieved": 4,
-        "available": 2
+        "achieved": 6,
+        "available": 0
       },
       "Scheduled Caste": {
         "target": 3,
