@@ -221,8 +221,8 @@
       },
       "Scheduled Tribe": {
         "target": 124,
-        "achieved": 116,
-        "available": 8
+        "achieved": 118,
+        "available": 6
       }
     },
     "Transplanter": {
@@ -259,5 +259,6 @@
         "available": 4
       }
     }
-  }
+  },
+  "notice_id": 67
 }
