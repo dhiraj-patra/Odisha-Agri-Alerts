@@ -1,14 +1,18 @@
+import html
 import json
 import os
 import sys
 import time
 from pathlib import Path
 from datetime import datetime
+from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 import requests
 
 BASE_URL = "https://fmdbt.agriodisha.nic.in"
+NOTICE_URL = f"{BASE_URL}/public/notice"
+NOTICE_API_URL = f"{BASE_URL}/public/getnotices"
 STATE_FILE = Path(__file__).resolve().parent.parent / "fmdbt_state.json"
 
 FINANCIAL_YEAR = "2026-27"
@@ -194,6 +198,83 @@ def format_alert_message(district_name, financial_year, implement_name, reports_
     return lines
 
 
+def fetch_latest_notice():
+    notices = fetch_target_report(NOTICE_API_URL)
+    if not notices:
+        return None
+
+    latest = notices[0]
+    title = " ".join(html.unescape(latest["title"]).split())
+    file_name = (latest.get("file") or "").strip()
+    if file_name and file_name != ".pdf":
+        link = f"{BASE_URL}/assets/pdf/{quote(file_name)}"
+    else:
+        link = (latest.get("url") or "").strip() or NOTICE_URL
+
+    return {
+        "id": latest["id"],
+        "title": title,
+        "link": link,
+    }
+
+
+def format_notice_message(notice):
+    now = datetime.now(ZoneInfo("Asia/Kolkata"))
+    current_time = now.strftime("%d-%m-%Y %I:%M %p")
+    return [
+        {
+            "type": "paragraph",
+            "text": [
+                {"type": "bold", "text": "TIME:"},
+                " ",
+                {
+                    "type": "date_time",
+                    "text": current_time,
+                    "unix_time": int(now.timestamp()),
+                    "date_time_format": "dt",
+                },
+                "\n",
+                {"type": "bold", "text": "FMDBT Notification:"},
+            ],
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {"type": "bold", "text": "ID:"},
+                f" {notice['id']}\n",
+                {"type": "bold", "text": "Title:"},
+                f" {notice['title']}\n",
+                {"type": "bold", "text": "Link:"},
+                " ",
+                {"type": "url", "text": notice["link"], "url": notice["link"]},
+            ],
+        },
+    ]
+
+
+def check_latest_notice(bot_token, chat_id, state):
+    try:
+        notice = fetch_latest_notice()
+    except requests.RequestException as exc:
+        print(f"Error fetching FMDBT notices: {exc}")
+        return False
+
+    if not notice:
+        print("No FMDBT notifications found.")
+        return False
+
+    if state.get("notice_id") == notice["id"]:
+        print("No new FMDBT notifications.")
+        return False
+
+    print(f"New FMDBT notification detected (ID: {notice['id']})! Sending alert...")
+    send_telegram_message(bot_token, chat_id, format_notice_message(notice))
+    state["notice_id"] = notice["id"]
+    save_state(state)
+    print("Updated fmdbt_state.json saved.")
+    return True
+
+
 def main():
     bot_token = os.environ.get("TELEGRAM_BOT_TOKEN")
     chat_id = os.environ.get("TELEGRAM_CHAT_ID")
@@ -254,6 +335,9 @@ def main():
     if state_changed:
         save_state(state)
         print("Updated fmdbt_state.json saved.")
+
+    if check_latest_notice(bot_token, chat_id, state):
+        alerts_sent += 1
 
     print(f"Finished FMDBT check. Alerts sent: {alerts_sent}.")
 
