@@ -198,21 +198,16 @@ def format_alert_message(district_name, financial_year, implement_name, reports_
     return lines
 
 
-def fetch_latest_notice():
-    notices = fetch_target_report(NOTICE_API_URL)
-    if not notices:
-        return None
-
-    latest = notices[0]
-    title = " ".join(html.unescape(latest["title"]).split())
-    file_name = (latest.get("file") or "").strip()
+def parse_notice(item):
+    title = " ".join(html.unescape(item["title"]).split())
+    file_name = (item.get("file") or "").strip()
     if file_name and file_name != ".pdf":
         link = f"{BASE_URL}/assets/pdf/{quote(file_name)}"
     else:
-        link = (latest.get("url") or "").strip() or NOTICE_URL
+        link = (item.get("url") or "").strip() or NOTICE_URL
 
     return {
-        "id": latest["id"],
+        "id": item["id"],
         "title": title,
         "link": link,
     }
@@ -253,25 +248,40 @@ def format_notice_message(notice):
 
 def check_latest_notice(bot_token, chat_id, state):
     try:
-        notice = fetch_latest_notice()
+        notices = fetch_target_report(NOTICE_API_URL)
     except requests.RequestException as exc:
         print(f"Error fetching FMDBT notices: {exc}")
-        return False
+        return 0
 
-    if not notice:
+    if not notices:
         print("No FMDBT notifications found.")
-        return False
+        return 0
 
-    if state.get("notice_id") == notice["id"]:
+    saved_id = state.get("notice_id")
+    if saved_id is None:
+        new_notices = [max(notices, key=lambda n: n["id"])]
+    else:
+        new_notices = sorted(
+            (n for n in notices if n["id"] > saved_id),
+            key=lambda n: n["id"],
+        )
+
+    if not new_notices:
         print("No new FMDBT notifications.")
-        return False
+        return 0
 
-    print(f"New FMDBT notification detected (ID: {notice['id']})! Sending alert...")
-    send_telegram_message(bot_token, chat_id, format_notice_message(notice))
-    state["notice_id"] = notice["id"]
-    save_state(state)
-    print("Updated fmdbt_state.json saved.")
-    return True
+    sent = 0
+    for item in new_notices:
+        notice = parse_notice(item)
+        print(f"New FMDBT notification detected (ID: {notice['id']})! Sending alert...")
+        send_telegram_message(bot_token, chat_id, format_notice_message(notice))
+        state["notice_id"] = notice["id"]
+        save_state(state)
+        print("Updated fmdbt_state.json saved.")
+        sent += 1
+        time.sleep(1)
+
+    return sent
 
 
 def main():
@@ -335,8 +345,7 @@ def main():
         save_state(state)
         print("Updated fmdbt_state.json saved.")
 
-    if check_latest_notice(bot_token, chat_id, state):
-        alerts_sent += 1
+    alerts_sent += check_latest_notice(bot_token, chat_id, state)
 
     print(f"Finished FMDBT check. Alerts sent: {alerts_sent}.")
 
