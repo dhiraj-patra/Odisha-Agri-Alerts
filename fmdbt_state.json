@@ -211,8 +211,8 @@
     "Power Tiller": {
       "General": {
         "target": 19,
-        "achieved": 13,
-        "available": 6
+        "achieved": 14,
+        "available": 5
       },
       "Scheduled Caste": {
         "target": 66,
@@ -221,8 +221,8 @@
       },
       "Scheduled Tribe": {
         "target": 124,
-        "achieved": 119,
-        "available": 5
+        "achieved": 120,
+        "available": 4
       }
     },
     "Transplanter": {
