@@ -238,8 +238,8 @@
       },
       "Scheduled Tribe": {
         "target": 7,
-        "achieved": 4,
-        "available": 3
+        "achieved": 5,
+        "available": 2
       }
     },
     "Combine": {
@@ -260,5 +260,5 @@
       }
     }
   },
-  "notice_id": 60
+  "notice_id": 65
 }
