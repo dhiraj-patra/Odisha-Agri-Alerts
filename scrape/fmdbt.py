@@ -220,7 +220,6 @@ def fetch_latest_notice():
 
 def format_notice_message(notice):
     now = datetime.now(ZoneInfo("Asia/Kolkata"))
-    current_time = now.strftime("%d-%m-%Y %I:%M %p")
     return [
         {
             "type": "paragraph",
@@ -229,7 +228,7 @@ def format_notice_message(notice):
                 " ",
                 {
                     "type": "date_time",
-                    "text": current_time,
+                    "text": now.strftime("%d-%m-%Y %I:%M %p"),
                     "unix_time": int(now.timestamp()),
                     "date_time_format": "dt",
                 },
@@ -240,13 +239,13 @@ def format_notice_message(notice):
         {
             "type": "paragraph",
             "text": [
-                {"type": "bold", "text": "ID:"},
-                f" {notice['id']}\n",
-                {"type": "bold", "text": "Title:"},
-                f" {notice['title']}\n",
-                {"type": "bold", "text": "Link:"},
+                notice["title"],
                 " ",
-                {"type": "url", "text": notice["link"], "url": notice["link"]},
+                {
+                    "type": "url",
+                    "text": "Download",
+                    "url": notice["link"],
+                },
             ],
         },
     ]
